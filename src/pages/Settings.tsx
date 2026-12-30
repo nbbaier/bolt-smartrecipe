@@ -13,7 +13,9 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
-import { SettingsInput } from "../components/settings/SettingsInput";
+import { ExpirationThresholdInput } from "../components/settings/ExpirationThresholdInput";
+import { InventoryThresholdInput } from "../components/settings/InventoryThresholdInput";
+import { NotificationToggle } from "../components/settings/NotificationToggle";
 import { Button } from "../components/ui/button";
 import {
   Card,
@@ -535,31 +537,21 @@ export function Settings() {
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
-                <SettingsInput
-                  label="Enable Notifications"
-                  type="checkbox"
+                <NotificationToggle
                   value={!!preferencesForm.notification_enabled}
                   onChange={(val) =>
                     handlePreferencesChange("notification_enabled", val)
                   }
                   loading={saving}
                 />
-                <SettingsInput
-                  label="Expiration Alert Threshold (days)"
-                  type="number"
-                  min={1}
-                  max={30}
+                <ExpirationThresholdInput
                   value={preferencesForm.expiration_threshold_days || 3}
                   onChange={(val) =>
                     handlePreferencesChange("expiration_threshold_days", val)
                   }
                   loading={saving}
                 />
-                <SettingsInput
-                  label="Low Inventory Alert Threshold"
-                  type="number"
-                  min={1}
-                  max={20}
+                <InventoryThresholdInput
                   value={preferencesForm.inventory_threshold || 1}
                   onChange={(val) =>
                     handlePreferencesChange("inventory_threshold", val)
